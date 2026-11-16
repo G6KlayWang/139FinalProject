@@ -1,0 +1,185 @@
+{
+  "created_at": "2026-11-15T21:41:45+00:00",
+  "seasons": [
+    "2024-25",
+    "2025-26"
+  ],
+  "collection_mode": "pinned_public_snapshots",
+  "mirror_commit": "957c6eaea978d666f30f515ddb5e7c68ce313a10",
+  "kaggle_dataset_version": 549,
+  "age_center": 28.0,
+  "sources": [
+    {
+      "filename": "Games.csv",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/eoinamoore/historical-nba-data-and-player-box-scores/Games.csv?datasetVersionNumber=549",
+      "retrieved_at": "2026-11-15T21:36:17+00:00",
+      "sha256": "ebeffb0ef5790ca3e6e5a8b1e63bf5cce5a6cef0e24c4aa01525dced000df6cd",
+      "bytes": 11269847
+    },
+    {
+      "filename": "Players.csv",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/eoinamoore/historical-nba-data-and-player-box-scores/Players.csv?datasetVersionNumber=549",
+      "retrieved_at": "2026-11-15T21:36:17+00:00",
+      "sha256": "befee27851fae82349a82b6da7f26e44f008737f8a8aeb2f45622ca49ca8108a",
+      "bytes": 534532
+    },
+    {
+      "filename": "NBA_players_game_log_2024-25_as_of_2026-11-15.csv",
+      "url": "https://raw.githubusercontent.com/xtheredshirtx/fanduel-player-data/957c6eaea978d666f30f515ddb5e7c68ce313a10/NBA/csv/NBA_players_game_log_2024-25_as_of_2026-11-15.csv",
+      "retrieved_at": "2026-11-15T21:36:18+00:00",
+      "sha256": "4541ca599e8e1320318f32b59d8657a17c6363f2eacd08aa4515956a861fafd1",
+      "bytes": 2618009
+    },
+    {
+      "filename": "LeagueSchedule24_25.csv",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/eoinamoore/historical-nba-data-and-player-box-scores/LeagueSchedule24_25.csv?datasetVersionNumber=549",
+      "retrieved_at": "2026-11-15T21:36:18+00:00",
+      "sha256": "a9064ca1fb41912c9517080268f5820ae52797f45de005bf1dc3fa9f0121e448",
+      "bytes": 147173
+    },
+    {
+      "filename": "NBA_players_game_log_2025-26_as_of_2026-11-15.csv",
+      "url": "https://raw.githubusercontent.com/xtheredshirtx/fanduel-player-data/957c6eaea978d666f30f515ddb5e7c68ce313a10/NBA/csv/NBA_players_game_log_2025-26_as_of_2026-11-15.csv",
+      "retrieved_at": "2026-11-15T21:36:18+00:00",
+      "sha256": "569924b132c6610891c0141345777413e55bfef2b9e02844ebe095a0f2ee6dab",
+      "bytes": 2652627
+    },
+    {
+      "filename": "LeagueSchedule25_26.csv",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/eoinamoore/historical-nba-data-and-player-box-scores/LeagueSchedule25_26.csv?datasetVersionNumber=549",
+      "retrieved_at": "2026-11-15T21:36:19+00:00",
+      "sha256": "fb3b4151da8c6fc6161bd868f657867b124a61a149d2876d2a65f95ed099ebbb",
+      "bytes": 190434
+    },
+    {
+      "filename": "PlayerStatistics.csv.gz",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/eoinamoore/historical-nba-data-and-player-box-scores/PlayerStatistics.csv?datasetVersionNumber=549",
+      "retrieved_at": "2026-11-15T21:38:21+00:00",
+      "sha256": "1407fc9a21ae74129d25140af79c4518e5a9bb7e21ac00b149c3f833d605a917",
+      "bytes": 391466555,
+      "storage": "gzip_of_original_response",
+      "stored_sha256": "d12dbc2eb96be502b6735fb1815cf38815c4b7a4e88bb930b7618c4860477446"
+    }
+  ],
+  "outputs": {
+    "players.csv": {
+      "rows": 687,
+      "columns": [
+        "player_id",
+        "player_name",
+        "birth_date",
+        "guard_raw",
+        "forward_raw",
+        "center_raw",
+        "position_raw",
+        "position_source_format",
+        "source",
+        "retrieved_at"
+      ],
+      "sha256": "eb5e2bf2fc1bef9696c27d30bc98b016e362ab6e8bee5150b7536481c66e74b7"
+    },
+    "team_games.csv": {
+      "rows": 4920,
+      "columns": [
+        "season",
+        "season_type",
+        "game_id",
+        "game_date",
+        "team_id",
+        "opponent_id",
+        "team_abbreviation",
+        "opponent_abbreviation",
+        "home",
+        "scheduled_game_date",
+        "game_date_method",
+        "game_date_source",
+        "game_date_retrieved_at",
+        "source",
+        "retrieved_at"
+      ],
+      "sha256": "2be2fc7660b9da038cf1b164d4f8b69b60897cf7899f062e7488a0337cfefbe4"
+    },
+    "player_games.csv": {
+      "rows": 52950,
+      "columns": [
+        "season",
+        "game_id",
+        "game_date",
+        "player_id",
+        "player_name",
+        "team_id",
+        "opponent_id",
+        "team_abbreviation",
+        "opponent_abbreviation",
+        "position_game_log_raw",
+        "minutes",
+        "minutes_source_raw",
+        "minutes_precision",
+        "record_origin",
+        "pts",
+        "fga",
+        "fta",
+        "fgm",
+        "fg3m",
+        "fg3a",
+        "ftm",
+        "source",
+        "retrieved_at"
+      ],
+      "sha256": "5ccdf4007c9f543910cb71f4504f66192529b3c2e4abf72cec3f25798ccb5770"
+    },
+    "analysis.csv": {
+      "rows": 52950,
+      "columns": [
+        "season",
+        "game_id",
+        "game_date",
+        "player_id",
+        "player_name",
+        "team_id",
+        "opponent_id",
+        "team_abbreviation",
+        "opponent_abbreviation",
+        "position_game_log_raw",
+        "minutes",
+        "minutes_source_raw",
+        "minutes_precision",
+        "record_origin",
+        "pts",
+        "fga",
+        "fta",
+        "fgm",
+        "fg3m",
+        "fg3a",
+        "ftm",
+        "player_game_source",
+        "player_game_retrieved_at",
+        "home",
+        "previous_team_game_date",
+        "days_since_team_game",
+        "rest_days",
+        "season_opener",
+        "back_to_back",
+        "game_date_method",
+        "birth_date",
+        "guard_raw",
+        "forward_raw",
+        "center_raw",
+        "position_raw",
+        "position_source_format",
+        "player_bio_source",
+        "player_bio_retrieved_at",
+        "age_years",
+        "age_centered",
+        "position_group",
+        "position_hybrid",
+        "shooting_opportunities",
+        "valid_ts",
+        "ts_pct",
+        "age_x_b2b",
+        "analysis_eligible"
+      ],
+      "sha256": "063de5030242fa3fd64205a8cdb3706f3474c29e0599ea88e81264fdab66a715"
+    }
+  }
+}

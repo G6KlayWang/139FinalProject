@@ -1,0 +1,45 @@
+2026-11-15 16:36:16,794 INFO Downloading Games.csv (attempt 1/3)
+2026-11-15 16:36:17,644 DEBUG Loaded Games.csv: 73535 rows, columns=['gameId', 'gameDateTimeEst', 'hometeamCity', 'hometeamName', 'hometeamId', 'awayteamCity', 'awayteamName', 'awayteamId', 'homeScore', 'awayScore', 'winner', 'gameType', 'gameSubtype', 'gameLabel', 'gameSubLabel', 'seriesGameNumber', 'attendance', 'arenaId', 'arenaName', 'arenaCity', 'arenaState', 'officials', 'gameDate']
+2026-11-15 16:36:17,644 INFO Downloading Players.csv (attempt 1/3)
+2026-11-15 16:36:17,910 DEBUG Loaded Players.csv: 6820 rows, columns=['personId', 'firstName', 'lastName', 'birthDate', 'school', 'country', 'heightInches', 'bodyWeightLbs', 'jersey', 'guard', 'forward', 'center', 'dleagueFlag', 'nbaFlag', 'gamesPlayedFlag', 'draftYear', 'draftRound', 'draftNumber', 'fromYear', 'toYear']
+2026-11-15 16:36:17,910 INFO Collecting 2024-25
+2026-11-15 16:36:17,910 INFO Downloading NBA_players_game_log_2024-25_as_of_2026-11-15.csv (attempt 1/3)
+2026-11-15 16:36:18,238 DEBUG Loaded NBA_players_game_log_2024-25_as_of_2026-11-15.csv: 27999 rows, columns=['Date', 'Player', 'ID', 'Team', 'Opp', 'Pos', 'Season', 'Points', 'Rebounds', 'Assists', 'Blocks', 'Steals', 'Turnovers', 'Minutes', 'FGM', 'FGA', '3PM', '3PA', 'FTM', 'FTA', 'Off Reb', 'Def Reb', 'Fouls', 'FD Pts', 'Games Ago']
+2026-11-15 16:36:18,290 INFO Downloading LeagueSchedule24_25.csv (attempt 1/3)
+2026-11-15 16:36:18,547 DEBUG Loaded LeagueSchedule24_25.csv: 1408 rows, columns=['gameId', 'gameDateTimeEst', 'gameDay', 'arenaCity', 'arenaState', 'arenaName', 'gameLabel', 'gameSubLabel', 'gameSubtype', 'gameSequence', 'seriesGameNumber', 'seriesText', 'weekNumber', 'hometeamId', 'awayteamId']
+2026-11-15 16:36:18,700 INFO 2024-25: 1230 games, 26206 player appearances, 18 schedule dates reconciled
+2026-11-15 16:36:18,701 INFO Collecting 2025-26
+2026-11-15 16:36:18,701 INFO Downloading NBA_players_game_log_2025-26_as_of_2026-11-15.csv (attempt 1/3)
+2026-11-15 16:36:18,746 DEBUG Loaded NBA_players_game_log_2025-26_as_of_2026-11-15.csv: 28465 rows, columns=['Date', 'Player', 'ID', 'Team', 'Opp', 'Pos', 'Season', 'Points', 'Rebounds', 'Assists', 'Blocks', 'Steals', 'Turnovers', 'Minutes', 'FGM', 'FGA', '3PM', '3PA', 'FTM', 'FTA', 'Off Reb', 'Def Reb', 'Fouls', 'FD Pts', 'Games Ago']
+2026-11-15 16:36:18,785 INFO Downloading LeagueSchedule25_26.csv (attempt 1/3)
+2026-11-15 16:36:19,071 DEBUG Loaded LeagueSchedule25_26.csv: 1399 rows, columns=['gameId', 'gameDateTimeEst', 'gameDay', 'homeTeamId', 'awayTeamId', 'homeTeamName', 'homeTeamCity', 'awayTeamName', 'awayTeamCity', 'arenaName', 'arenaCity', 'arenaState', 'gameLabel', 'gameSubLabel', 'gameSubtype', 'seriesGameNumber', 'weekNumber']
+2026-11-15 16:36:19,218 INFO 2025-26: 1230 games, 26568 player appearances, 0 schedule dates reconciled
+2026-11-15 16:36:19,344 INFO Saved players.csv: 687 rows, 10 columns
+2026-11-15 16:36:19,359 INFO Saved team_games.csv: 4920 rows, 15 columns
+2026-11-15 16:36:19,503 INFO Saved player_games.csv: 52774 rows, 20 columns
+2026-11-15 16:36:19,886 INFO Saved analysis.csv: 52774 rows, 44 columns
+2026-11-15 16:36:19,887 INFO COMPLETE: 687 players; 52774 appearances; 50485 usable TS observations
+2026-11-15 16:41:42,178 INFO Using verified cache: Games.csv (11269847 bytes)
+2026-11-15 16:41:42,238 DEBUG Loaded Games.csv: 73535 rows, columns=['gameId', 'gameDateTimeEst', 'hometeamCity', 'hometeamName', 'hometeamId', 'awayteamCity', 'awayteamName', 'awayteamId', 'homeScore', 'awayScore', 'winner', 'gameType', 'gameSubtype', 'gameLabel', 'gameSubLabel', 'seriesGameNumber', 'attendance', 'arenaId', 'arenaName', 'arenaCity', 'arenaState', 'officials', 'gameDate']
+2026-11-15 16:41:42,239 INFO Using verified cache: Players.csv (534532 bytes)
+2026-11-15 16:41:42,245 DEBUG Loaded Players.csv: 6820 rows, columns=['personId', 'firstName', 'lastName', 'birthDate', 'school', 'country', 'heightInches', 'bodyWeightLbs', 'jersey', 'guard', 'forward', 'center', 'dleagueFlag', 'nbaFlag', 'gamesPlayedFlag', 'draftYear', 'draftRound', 'draftNumber', 'fromYear', 'toYear']
+2026-11-15 16:41:42,245 INFO Collecting 2024-25
+2026-11-15 16:41:42,247 INFO Using verified cache: NBA_players_game_log_2024-25_as_of_2026-11-15.csv (2618009 bytes)
+2026-11-15 16:41:42,264 DEBUG Loaded NBA_players_game_log_2024-25_as_of_2026-11-15.csv: 27999 rows, columns=['Date', 'Player', 'ID', 'Team', 'Opp', 'Pos', 'Season', 'Points', 'Rebounds', 'Assists', 'Blocks', 'Steals', 'Turnovers', 'Minutes', 'FGM', 'FGA', '3PM', '3PA', 'FTM', 'FTA', 'Off Reb', 'Def Reb', 'Fouls', 'FD Pts', 'Games Ago']
+2026-11-15 16:41:42,307 INFO Using verified cache: LeagueSchedule24_25.csv (147173 bytes)
+2026-11-15 16:41:42,308 DEBUG Loaded LeagueSchedule24_25.csv: 1408 rows, columns=['gameId', 'gameDateTimeEst', 'gameDay', 'arenaCity', 'arenaState', 'arenaName', 'gameLabel', 'gameSubLabel', 'gameSubtype', 'gameSequence', 'seriesGameNumber', 'seriesText', 'weekNumber', 'hometeamId', 'awayteamId']
+2026-11-15 16:41:42,434 INFO 2024-25: 1230 games, 26206 player appearances, 18 schedule dates reconciled
+2026-11-15 16:41:42,434 INFO Collecting 2025-26
+2026-11-15 16:41:42,436 INFO Using verified cache: NBA_players_game_log_2025-26_as_of_2026-11-15.csv (2652627 bytes)
+2026-11-15 16:41:42,452 DEBUG Loaded NBA_players_game_log_2025-26_as_of_2026-11-15.csv: 28465 rows, columns=['Date', 'Player', 'ID', 'Team', 'Opp', 'Pos', 'Season', 'Points', 'Rebounds', 'Assists', 'Blocks', 'Steals', 'Turnovers', 'Minutes', 'FGM', 'FGA', '3PM', '3PA', 'FTM', 'FTA', 'Off Reb', 'Def Reb', 'Fouls', 'FD Pts', 'Games Ago']
+2026-11-15 16:41:42,494 INFO Using verified cache: LeagueSchedule25_26.csv (190434 bytes)
+2026-11-15 16:41:42,496 DEBUG Loaded LeagueSchedule25_26.csv: 1399 rows, columns=['gameId', 'gameDateTimeEst', 'gameDay', 'homeTeamId', 'awayTeamId', 'homeTeamName', 'homeTeamCity', 'awayTeamName', 'awayTeamCity', 'arenaName', 'arenaCity', 'arenaState', 'gameLabel', 'gameSubLabel', 'gameSubtype', 'seriesGameNumber', 'weekNumber']
+2026-11-15 16:41:42,615 INFO 2025-26: 1230 games, 26568 player appearances, 0 schedule dates reconciled
+2026-11-15 16:41:42,677 INFO Using verified compressed historical box-score cache
+2026-11-15 16:41:45,219 INFO Loaded 64828 historical roster/box-score records for requested seasons
+2026-11-15 16:41:45,384 INFO Restored 176 short appearances (6 with shooting opportunities); 14 field discrepancies resolved using official reports
+2026-11-15 16:41:45,551 INFO Saved players.csv: 687 rows, 10 columns
+2026-11-15 16:41:45,567 INFO Saved team_games.csv: 4920 rows, 15 columns
+2026-11-15 16:41:45,741 INFO Saved player_games.csv: 52950 rows, 23 columns
+2026-11-15 16:41:46,160 INFO Saved analysis.csv: 52950 rows, 47 columns
+2026-11-15 16:41:46,161 INFO COMPLETE: 687 players; 52950 appearances; 50491 usable TS observations

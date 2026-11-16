@@ -1,0 +1,536 @@
+{
+  "status": "passed",
+  "created_at": "2026-11-15T21:41:45+00:00",
+  "age_center": 28.0,
+  "players": 687,
+  "team_games": 4920,
+  "player_games": 52950,
+  "analysis_rows": 52950,
+  "analysis_eligible_rows": 50491,
+  "undefined_ts_rows": 2459,
+  "ts_above_one_rows": 1835,
+  "missing_birth_dates": 0,
+  "missing_position_group": 0,
+  "duplicate_player_game_keys": 0,
+  "season_summaries": {
+    "2024-25": {
+      "games": 1230,
+      "team_games": 2460,
+      "players": 569,
+      "player_games": 26302,
+      "valid_ts_rows": 24989,
+      "b2b_team_games": 450,
+      "b2b_player_games": 4801,
+      "first_game_date": "2024-10-22",
+      "last_game_date": "2025-04-13",
+      "team_game_counts": {
+        "ATL": 82,
+        "BKN": 82,
+        "BOS": 82,
+        "CHA": 82,
+        "CHI": 82,
+        "CLE": 82,
+        "DAL": 82,
+        "DEN": 82,
+        "DET": 82,
+        "GSW": 82,
+        "HOU": 82,
+        "IND": 82,
+        "LAC": 82,
+        "LAL": 82,
+        "MEM": 82,
+        "MIA": 82,
+        "MIL": 82,
+        "MIN": 82,
+        "NOP": 82,
+        "NYK": 82,
+        "OKC": 82,
+        "ORL": 82,
+        "PHI": 82,
+        "PHX": 82,
+        "POR": 82,
+        "SAC": 82,
+        "SAS": 82,
+        "TOR": 82,
+        "UTA": 82,
+        "WAS": 82
+      },
+      "age_coverage_valid_ts_only": [
+        {
+          "age_band": "under_25",
+          "back_to_back": 0,
+          "player_games": 8726,
+          "distinct_players": 269
+        },
+        {
+          "age_band": "under_25",
+          "back_to_back": 1,
+          "player_games": 1999,
+          "distinct_players": 251
+        },
+        {
+          "age_band": "25_to_29",
+          "back_to_back": 0,
+          "player_games": 7387,
+          "distinct_players": 218
+        },
+        {
+          "age_band": "25_to_29",
+          "back_to_back": 1,
+          "player_games": 1614,
+          "distinct_players": 206
+        },
+        {
+          "age_band": "30_to_34",
+          "back_to_back": 0,
+          "player_games": 3341,
+          "distinct_players": 84
+        },
+        {
+          "age_band": "30_to_34",
+          "back_to_back": 1,
+          "player_games": 732,
+          "distinct_players": 83
+        },
+        {
+          "age_band": "35_plus",
+          "back_to_back": 0,
+          "player_games": 976,
+          "distinct_players": 27
+        },
+        {
+          "age_band": "35_plus",
+          "back_to_back": 1,
+          "player_games": 214,
+          "distinct_players": 26
+        }
+      ]
+    },
+    "2025-26": {
+      "games": 1230,
+      "team_games": 2460,
+      "players": 582,
+      "player_games": 26648,
+      "valid_ts_rows": 25502,
+      "b2b_team_games": 441,
+      "b2b_player_games": 4781,
+      "first_game_date": "2025-10-21",
+      "last_game_date": "2026-04-12",
+      "team_game_counts": {
+        "ATL": 82,
+        "BKN": 82,
+        "BOS": 82,
+        "CHA": 82,
+        "CHI": 82,
+        "CLE": 82,
+        "DAL": 82,
+        "DEN": 82,
+        "DET": 82,
+        "GSW": 82,
+        "HOU": 82,
+        "IND": 82,
+        "LAC": 82,
+        "LAL": 82,
+        "MEM": 82,
+        "MIA": 82,
+        "MIL": 82,
+        "MIN": 82,
+        "NOP": 82,
+        "NYK": 82,
+        "OKC": 82,
+        "ORL": 82,
+        "PHI": 82,
+        "PHX": 82,
+        "POR": 82,
+        "SAC": 82,
+        "SAS": 82,
+        "TOR": 82,
+        "UTA": 82,
+        "WAS": 82
+      },
+      "age_coverage_valid_ts_only": [
+        {
+          "age_band": "under_25",
+          "back_to_back": 0,
+          "player_games": 8871,
+          "distinct_players": 265
+        },
+        {
+          "age_band": "under_25",
+          "back_to_back": 1,
+          "player_games": 2086,
+          "distinct_players": 252
+        },
+        {
+          "age_band": "25_to_29",
+          "back_to_back": 0,
+          "player_games": 8063,
+          "distinct_players": 240
+        },
+        {
+          "age_band": "25_to_29",
+          "back_to_back": 1,
+          "player_games": 1669,
+          "distinct_players": 220
+        },
+        {
+          "age_band": "30_to_34",
+          "back_to_back": 0,
+          "player_games": 3063,
+          "distinct_players": 82
+        },
+        {
+          "age_band": "30_to_34",
+          "back_to_back": 1,
+          "player_games": 628,
+          "distinct_players": 75
+        },
+        {
+          "age_band": "35_plus",
+          "back_to_back": 0,
+          "player_games": 940,
+          "distinct_players": 27
+        },
+        {
+          "age_band": "35_plus",
+          "back_to_back": 1,
+          "player_games": 182,
+          "distinct_players": 26
+        }
+      ]
+    }
+  },
+  "schedule_corrections": [
+    {
+      "season": "2024-25",
+      "game_id": "0022401161",
+      "scheduled_date": "2025-04-09",
+      "actual_date": "2025-04-10",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022400988",
+      "scheduled_date": "2025-03-17",
+      "actual_date": "2025-04-01",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022400996",
+      "scheduled_date": "2025-03-18",
+      "actual_date": "2025-03-20",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022401005",
+      "scheduled_date": "2025-03-19",
+      "actual_date": "2025-03-20",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022400627",
+      "scheduled_date": "2025-01-23",
+      "actual_date": "2025-03-19",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022401012",
+      "scheduled_date": "2025-03-20",
+      "actual_date": "2025-03-18",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022400995",
+      "scheduled_date": "2025-03-18",
+      "actual_date": "2025-03-17",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022401141",
+      "scheduled_date": "2025-04-06",
+      "actual_date": "2025-03-13",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022400944",
+      "scheduled_date": "2025-03-12",
+      "actual_date": "2025-03-06",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022400524",
+      "scheduled_date": "2025-01-09",
+      "actual_date": "2025-02-19",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022401004",
+      "scheduled_date": "2025-03-19",
+      "actual_date": "2025-02-13",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022400768",
+      "scheduled_date": "2025-02-11",
+      "actual_date": "2025-02-10",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022400983",
+      "scheduled_date": "2025-03-16",
+      "actual_date": "2025-01-23",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022400611",
+      "scheduled_date": "2025-01-21",
+      "actual_date": "2025-01-20",
+      "reason": "played_game_date_replaces_schedule_date"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022400532",
+      "scheduled_date": "2025-01-11",
+      "actual_date": "2025-01-28",
+      "reason": "missing_played_game_recovered_from_unique_team_pair"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022400537",
+      "scheduled_date": "2025-01-11",
+      "actual_date": "2025-03-17",
+      "reason": "missing_played_game_recovered_from_unique_team_pair"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022400538",
+      "scheduled_date": "2025-01-11",
+      "actual_date": "2025-03-16",
+      "reason": "missing_played_game_recovered_from_unique_team_pair"
+    },
+    {
+      "season": "2024-25",
+      "game_id": "0022400617",
+      "scheduled_date": "2025-01-22",
+      "actual_date": "2025-04-06",
+      "reason": "missing_played_game_recovered_from_unique_team_pair"
+    }
+  ],
+  "excluded_source_rows": {
+    "2024-25": {
+      "outside_regular_season_dates": 1793,
+      "nba_cup_championship": 0
+    },
+    "2025-26": {
+      "outside_regular_season_dates": 1897,
+      "nba_cup_championship": 0
+    }
+  },
+  "checks": [
+    "30 teams and 82 games per team per season",
+    "1230 unique regular-season games per season",
+    "paired home/away records and unique team-game keys",
+    "no team plays twice on one date",
+    "every team-game has player observations",
+    "no duplicate player-game keys",
+    "all player IDs have biographies and all joins preserve row count",
+    "nonnegative integer shooting counts and scoring identity",
+    "made shots do not exceed attempts",
+    "rest calculated on complete schedules before shooting eligibility",
+    "birth dates and game-date age present"
+  ],
+  "limitations": [
+    "Third-party NBA-data snapshots; no live NBA Stats extraction or independent audit of every box score.",
+    "Four 2024-25 games missing from the played-games archive are reconciled by a unique unmatched team pair in the player logs.",
+    "Most minutes are whole-minute source values; supplemental short appearances use converted MM.SS values. See minutes_precision.",
+    "Some zero-minute archive records have ambiguous participation; excluded and counted in box_score_audit. They have no shooting attempts.",
+    "Positions are biography snapshot flags, not historical game-specific roles; hybrid grouping uses G then F then C precedence.",
+    "Appearances only; no complete roster/DNP/injury table. Missing appearances are not coded as zero-efficiency games.",
+    "Known season openers have back_to_back=0, with previous date and rest interval missing."
+  ],
+  "box_score_audit": {
+    "supplemental_appearances": 176,
+    "supplemental_with_shooting_opportunities": 6,
+    "zero_minutes_excluded_from_archive": 136,
+    "blank_minutes_excluded_from_archive": 11866,
+    "regular_season_games_missing_from_archive": [
+      "0022400532",
+      "0022400537",
+      "0022400538",
+      "0022400617",
+      "0022400627",
+      "0022400988"
+    ],
+    "shooting_count_discrepancies": [
+      {
+        "game_id": "0022500788",
+        "player_id": "203084",
+        "field": "pts",
+        "selected_value": 8,
+        "archive_value": 10,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20260211/20260211_SASGSW_book.pdf"
+      },
+      {
+        "game_id": "0022500788",
+        "player_id": "1642264",
+        "field": "pts",
+        "selected_value": 10,
+        "archive_value": 8,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20260211/20260211_SASGSW_book.pdf"
+      },
+      {
+        "game_id": "0022400377",
+        "player_id": "1630696",
+        "field": "pts",
+        "selected_value": 13,
+        "archive_value": 14,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20241221/20241221_MIAORL.pdf"
+      },
+      {
+        "game_id": "0022400377",
+        "player_id": "1628389",
+        "field": "pts",
+        "selected_value": 24,
+        "archive_value": 23,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20241221/20241221_MIAORL.pdf"
+      },
+      {
+        "game_id": "0022500788",
+        "player_id": "203084",
+        "field": "fga",
+        "selected_value": 7,
+        "archive_value": 8,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20260211/20260211_SASGSW_book.pdf"
+      },
+      {
+        "game_id": "0022500788",
+        "player_id": "1642264",
+        "field": "fga",
+        "selected_value": 12,
+        "archive_value": 11,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20260211/20260211_SASGSW_book.pdf"
+      },
+      {
+        "game_id": "0022500788",
+        "player_id": "203084",
+        "field": "fgm",
+        "selected_value": 3,
+        "archive_value": 4,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20260211/20260211_SASGSW_book.pdf"
+      },
+      {
+        "game_id": "0022500788",
+        "player_id": "1642264",
+        "field": "fgm",
+        "selected_value": 4,
+        "archive_value": 3,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20260211/20260211_SASGSW_book.pdf"
+      },
+      {
+        "game_id": "0022500851",
+        "player_id": "1630170",
+        "field": "fg3a",
+        "selected_value": 6,
+        "archive_value": 7,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20260226/20260226_SASBKN_book.pdf"
+      },
+      {
+        "game_id": "0022500813",
+        "player_id": "1642285",
+        "field": "fg3a",
+        "selected_value": 3,
+        "archive_value": 4,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20260221/20260221_MEMMIA_book.pdf"
+      },
+      {
+        "game_id": "0022400377",
+        "player_id": "1630696",
+        "field": "fta",
+        "selected_value": 4,
+        "archive_value": 5,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20241221/20241221_MIAORL.pdf"
+      },
+      {
+        "game_id": "0022400377",
+        "player_id": "1628389",
+        "field": "fta",
+        "selected_value": 12,
+        "archive_value": 11,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20241221/20241221_MIAORL.pdf"
+      },
+      {
+        "game_id": "0022400377",
+        "player_id": "1630696",
+        "field": "ftm",
+        "selected_value": 3,
+        "archive_value": 4,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20241221/20241221_MIAORL.pdf"
+      },
+      {
+        "game_id": "0022400377",
+        "player_id": "1628389",
+        "field": "ftm",
+        "selected_value": 8,
+        "archive_value": 7,
+        "resolution": "game_log_value_verified_against_official_scorer_report",
+        "verification_source": "https://statsdmz.nba.com/pdfs/20241221/20241221_MIAORL.pdf"
+      }
+    ]
+  },
+  "score_audit": {
+    "team_scores_checked_and_matched": 4908,
+    "unavailable_team_scores": [
+      {
+        "game_id": "0022400988",
+        "team_id": "1610612759",
+        "reason": "archive_score_missing_or_zero_placeholder"
+      },
+      {
+        "game_id": "0022400988",
+        "team_id": "1610612753",
+        "reason": "archive_score_missing_or_zero_placeholder"
+      },
+      {
+        "game_id": "0022400627",
+        "team_id": "1610612762",
+        "reason": "archive_score_missing_or_zero_placeholder"
+      },
+      {
+        "game_id": "0022400627",
+        "team_id": "1610612764",
+        "reason": "archive_score_missing_or_zero_placeholder"
+      }
+    ],
+    "games_missing_from_score_archive": [
+      "0022400532",
+      "0022400537",
+      "0022400538",
+      "0022400617"
+    ]
+  }
+}

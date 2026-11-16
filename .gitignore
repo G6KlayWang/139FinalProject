@@ -1,0 +1,6 @@
+# Local source downloads and Python bytecode caches
+source_cache/
+__pycache__/
+
+# Generated EDA outputs
+/EDA_milestone3/outputs/
