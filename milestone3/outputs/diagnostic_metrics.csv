@@ -1,0 +1,9 @@
+"metric","value"
+"min_fitted",0.520699804298635
+"max_fitted",0.636548140935664
+"max_leverage",0.000448871550082621
+"max_cook",0.000693302478859513
+"cook_gt_4_n",2870
+"ts_above_one",1835
+"raw_missing_rest",685
+"model_missing_rest",640

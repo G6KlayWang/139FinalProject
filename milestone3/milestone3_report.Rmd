@@ -1,0 +1,222 @@
+---
+title: "Back-to-Back Scheduling, Age, and NBA Shooting Efficiency"
+subtitle: "Milestone 3: EDA and preliminary regression analysis"
+author: "Cecilia Zheng, Charles Wang, Wyett Zeng, Tom Shan, Chris Chen"
+date: "STAT 139 | Fall 2026"
+fontsize: 10pt
+geometry: margin=0.8in
+output:
+  pdf_document:
+    latex_engine: pdflatex
+    keep_tex: false
+    number_sections: false
+    fig_caption: true
+header-includes:
+  - \usepackage{booktabs}
+  - \usepackage{float}
+  - \usepackage{microtype}
+  - \usepackage{titling}
+  - \setlength{\droptitle}{-0.5in}
+  - \usepackage{fvextra}
+  - \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+  - \setlength{\parskip}{3pt}
+  - \setlength{\parindent}{0pt}
+  - \renewcommand{\arraystretch}{1.08}
+urlcolor: blue
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
+                     fig.align = "center", fig.pos = "H", dev = "png", dpi = 180,
+                     fig.path = "outputs/figures/")
+project_root <- normalizePath("..", mustWork = TRUE)
+source(file.path(project_root, "milestone3", "analysis.R"))
+a <- run_milestone_analysis(project_root)
+d <- a$data
+raw <- a$raw
+co <- a$tables$coefficients
+get_co <- function(model, term) co[co$model == model & co$term == term, ]
+b <- get_co("baseline", "back_to_back")
+it <- get_co("interaction", "back_to_back:age_centered")
+ib <- get_co("interaction", "back_to_back")
+sb <- get_co("season_baseline", "back_to_back")
+si <- get_co("season_interaction", "back_to_back:age_centered")
+fmt <- function(x, digits = 2) {
+  x <- ifelse(!is.na(x) & abs(x) < .5 * 10^(-digits), 0, x)
+  formatC(x, format = "f", digits = digits)
+}
+count <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
+pp <- function(x, digits = 2) fmt(100*x, digits)
+pval <- function(x) ifelse(x < .001, "<0.001", fmt(x, 3))
+ci <- function(lo, hi, digits = 2) paste0("[", pp(lo, digits), ", ", pp(hi, digits), "]")
+tab <- function(x, caption = NULL, size = "small", align = NULL) {
+  cat(paste0("\\begin{", size, "}\n"))
+  print(knitr::kable(x, format = "latex", booktabs = TRUE, row.names = FALSE,
+                     caption = caption, align = align, escape = TRUE, position = "H",
+                     format.args = list(big.mark = ",", scientific = FALSE)))
+  cat(paste0("\n\\end{", size, "}\n"))
+}
+numeric_labels <- c("TS (proportion)", "Age (years)", "Age minus 28", "Age x B2B",
+                    "Minutes", "Rest days", "FGA + 0.44 FTA", "Points", "FGA", "FTA")
+numeric_display <- function(x) {
+  x$variable <- numeric_labels
+  names(x) <- c("Variable", "Missing", "Observed", "Mean", "Median", "SD", "IQR")
+  x[4:7] <- lapply(x[4:7], function(v) fmt(v, 3))
+  x
+}
+```
+
+# Research question and data
+
+Playing on consecutive days leaves NBA players less time to recover between games. We ask whether players shoot less efficiently in the second game of a back-to-back, and whether the difference is larger for older players. Our data cover `r count(length(unique(d$game_id)))` games across 30 teams in the 2024-25 and 2025-26 regular seasons. Each row records one player's appearance in one game.
+
+We used archived NBA game logs from the fanduel-player-data archive together with player biographies, schedules, and additional box scores from Eoin Moore's historical NBA dataset, version 549. The files were downloaded on November 15, 2026, and joined using player, team, and game IDs. We used fixed archive versions so the data can be reproduced.
+
+Our response is true shooting percentage (TS), which combines scoring from field goals and free throws. We store it as a proportion:
+\[
+Y_{ig}=\frac{\mathrm{PTS}_{ig}}{2(\mathrm{FGA}_{ig}+0.44\,\mathrm{FTA}_{ig})},
+\]
+where $i$ denotes the player and $g$ the game. PTS is total points scored, FGA is field goals attempted (both two-point and three-point shots), and FTA is free throws attempted. The factor 0.44 gives free-throw attempts an approximate weight in total shooting opportunities.
+
+We removed `r count(sum(is.na(raw$ts_pct)))` of the `r count(nrow(raw))` appearances because the player had no field-goal or free-throw attempts, making TS undefined. This leaves `r count(nrow(d))` appearances from `r count(length(unique(d$player_id)))` players. None had missing model predictors. We kept short appearances and valid TS values above 1, and did not fill in missing values. Each appearance receives equal weight, regardless of the number of shots taken.
+
+We identified back-to-backs from each team's full schedule before removing any player records. A player is therefore classified as being on a back-to-back even if he sat out the previous game. The data exclude playoffs, play-in games, and the NBA Cup championship. Age is measured on the game date. For players listed at multiple positions, the existing data preparation assigns guard first, then forward, then center.
+
+# Hypotheses and models
+
+We fit two linear regressions from our proposal. Let $B_{ig}$ indicate a back-to-back, $A_{ig}=\mathrm{age}_{ig}-28$, and $H_{ig}$ indicate a home game. The position indicators $F_i$ and $C_i$ compare forwards and centers with guards. M1 assumes the same back-to-back difference at every age; M2 allows that difference to change with age:
+
+\[
+\begin{aligned}
+\text{M1: }Y_{ig}={}&\beta_0+\beta_B B_{ig}+\beta_A A_{ig}
++\beta_H H_{ig}+\beta_F F_i+\beta_C C_i+\varepsilon_{ig},\\
+\text{M2: }Y_{ig}={}&\gamma_0+\gamma_B B_{ig}+\gamma_A A_{ig}
++\gamma_H H_{ig}+\gamma_F F_i+\gamma_C C_i\\
+&+\delta(B_{ig}A_{ig})+\varepsilon_{ig}.
+\end{aligned}
+\]
+
+Our first hypothesis is that players have lower TS on back-to-backs. We test $H_0:\beta_B=0$ against $H_A:\beta_B\ne0$ in M1, expecting a negative coefficient. Multiplying $\beta_B$ by 100 gives the adjusted difference in TS percentage points.
+
+We also expect the difference to be more negative among older players. In M2, we test $H_0:\delta=0$ against $H_A:\delta\ne0$, expecting $\delta<0$. At age $a$, the estimated back-to-back difference is $100[\gamma_B+\delta(a-28)]$ points.
+
+The same players appear repeatedly, and players in the same game share playing conditions. We account for this with standard errors clustered by player and game. We report two-sided tests at $\alpha=0.05$ and 95% confidence intervals, using HC1 and cluster-count corrections with `r a$cluster_df` degrees of freedom.
+
+\newpage
+
+# Data summary and cleaning
+
+Tables 1 and 2 describe all `r count(nrow(raw))` appearances before we excluded undefined TS values. Means, medians, standard deviations, and interquartile ranges use the nonmissing observations for each variable. We include points and shot attempts because they help explain how TS is calculated.
+
+```{r numeric-raw, results='asis'}
+tab(numeric_display(a$tables$numeric_raw), "Numeric variables before filtering", size = "footnotesize")
+```
+
+Table 1 shows substantial variation in playing time and shooting volume: minutes have an IQR of `r fmt(IQR(raw$minutes), 0)`, and field-goal attempts have an IQR of `r fmt(IQR(raw$fga), 0)`. Points and shot attempts have means above their medians, suggesting that a smaller number of high-volume appearances pull the averages upward. Since we weight appearances equally, a TS value based on one attempt contributes as much to the regression as one based on many attempts. The mean age is `r fmt(mean(raw$age_years), 1)` years, below our reference age of 28; centering age changes the interpretation of the intercept, not the fit.
+
+The missing values have two explanations. TS is undefined when a player takes no shots or free throws. Rest days are missing for `r count(sum(is.na(raw$rest_days)))` season-opening appearances because the team has no earlier game that season. We kept `r count(sum(is.na(d$rest_days)))` of these appearances in the model sample, since rest days are not a predictor. We also checked the `r count(sum(d$ts_pct > 1))` TS values above 100%. These can be valid as making one three-pointer on one attempt gives a TS of 150%.
+
+```{r categorical-main, results='asis'}
+cvars <- c("back_to_back", "home", "position", "season")
+labels <- c(back_to_back = "Back-to-back", home = "Home", position = "Position", season = "Season")
+cr <- a$tables$categorical_raw
+cm <- a$tables$categorical_model
+cr <- cr[cr$variable %in% cvars, ]
+key <- function(x) paste(x$variable, x$level)
+cr$model_n <- cm$count[match(key(cr), key(cm))]
+cr$variable <- unname(labels[cr$variable])
+names(cr) <- c("Variable", "Missing", "Observed", "Level", "Count", "Model count")
+tab(cr, "Categorical variables and counts in the model sample", size = "footnotesize")
+```
+
+Table 2 shows that home and away appearances are nearly balanced, as are the two seasons. Back-to-backs account for only `r fmt(100*mean(raw$back_to_back), 1)`% of appearances, so most observations come from other games. Guards contribute `r fmt(100*mean(raw$position == "G"), 1)`% of appearances, partly reflecting the guard-first rule for hybrid positions. These are counts of appearances, not distinct players. Excluding undefined TS values changes these group proportions by less than one percentage point each.
+
+For binary variables, 1 means yes and 0 means no; G, F, and C denote guards, forwards, and centers. All model variables are complete after filtering. We found no duplicate player-game records and verified TS and age against the source data.
+
+\newpage
+
+# Exploratory analysis
+
+```{r eda-ts, fig.width=6.6, fig.height=2.35, out.width='95%', fig.cap='Distribution of true shooting percentage in the model sample.'}
+plot_eda(a, panels = 1)
+```
+
+Figure 1 shows wide variation in game-level TS, with most observations in the middle of the distribution and visible spikes at values such as zero and 100%. Small numbers of attempts can produce these extreme values. They do not necessarily indicate recording errors or lasting differences in player ability, but they make a single appearance a noisy measure of shooting efficiency.
+
+```{r eda-age, fig.width=6.6, fig.height=2.35, out.width='95%', fig.cap='Age distribution of player-game appearances in the model sample.'}
+plot_eda(a, panels = 2)
+```
+
+Figure 2 shows that appearances are concentrated among players in their twenties, with fewer observations at older ages. Players aged 33 and above account for `r fmt(100*mean(d$age_years >= 33), 1)`% of the model sample. The age interaction will therefore draw more information from younger and middle-age players than from the oldest players. This is an appearance-weighted distribution: players who play more games contribute more observations.
+
+\newpage
+
+```{r eda-schedule, fig.width=6.6, fig.height=2.05, out.width='95%', fig.cap='True shooting percentage by back-to-back status.'}
+plot_eda(a, panels = 3)
+```
+
+```{r b2b-description, results='asis'}
+s <- a$tables$back_to_back_summary
+out <- data.frame(Schedule = c("Other games", "Back-to-back"), Appearances = s$n,
+                   `Mean TS (%)` = pp(s$mean), `Median TS (%)` = pp(s$median),
+                   `SD (pp)` = pp(s$sd), check.names = FALSE)
+tab(out, "Unadjusted shooting efficiency by schedule")
+```
+
+Figure 3 shows considerable overlap in TS between the two schedules. Table 3 gives the corresponding summaries: players had a mean TS of `r pp(s$mean[2])`% on back-to-backs and `r pp(s$mean[1])`% in other games, a difference of `r pp(s$mean[2]-s$mean[1])` percentage points. Back-to-backs make up `r fmt(100*mean(d$back_to_back), 1)`% of the sample. The difference in their means is small compared with the roughly `r pp(sd(d$ts_pct), 1)`-point standard deviation across appearances.
+
+```{r eda-age-schedule, fig.width=6.6, fig.height=2.05, out.width='95%', fig.cap='Mean TS by age group and schedule. Lines connect descriptive means; confidence intervals are not shown.'}
+plot_eda(a, panels = 4)
+```
+
+In Figure 4, mean TS is lower on back-to-backs in all four age groups, but the gap does not steadily widen with age as we expected. The unadjusted gaps are about `r paste(pp(a$tables$age_summary$mean_ts[a$tables$age_summary$back_to_back == 0] - a$tables$age_summary$mean_ts[a$tables$age_summary$back_to_back == 1]), collapse = ", ")` percentage points from the youngest to the oldest group. TS is also higher in the older groups under both schedules; this cross-sectional pattern does not show how an individual player's shooting changes as he ages. The oldest group has only `r count(sum(d$age_group == '33+' & d$back_to_back == 1))` back-to-back appearances, compared with `r count(sum(d$age_group == '23-27' & d$back_to_back == 1))` at ages 23-27. The regressions use continuous age and account for position and home status together.
+
+\newpage
+
+# Regression results
+
+Using the indicators defined above and $A=\mathrm{age}-28$, the fitted models are shown below. We write $100\widehat{Y}$ so the predictions are TS percentages, matching the scale of Table 4. Subscripts are omitted for readability.
+
+```{r fitted-models, results='asis'}
+fitted_equation <- function(model, label) {
+  x <- setNames(co$estimate[co$model == model], co$term[co$model == model])
+  term <- function(name, symbol) paste0(if (x[name] < 0) " - " else " + ",
+                                       pp(abs(x[name]), 3), symbol)
+  line <- paste0("\\text{", label, ": }100\\widehat{Y} ={}& ", pp(x["(Intercept)"], 3),
+                 term("back_to_back", "B"), term("age_centered", "A"), term("home", "H"),
+                 "\\\\\n&", term("positionF", "F"), term("positionC", "C"))
+  if (model == "interaction") line <- paste0(line, term("back_to_back:age_centered", "(BA)"))
+  line
+}
+cat("\\[\n\\begin{aligned}\n", fitted_equation("baseline", "M1"), "\\\\[3pt]\n",
+    fitted_equation("interaction", "M2"), "\n\\end{aligned}\n\\]\n", sep = "")
+```
+
+The M1 intercept is the predicted TS for a 28-year-old guard playing away in a game that is not a back-to-back. Each coefficient gives an adjusted difference; in M2, the interaction allows the back-to-back difference to change with age.
+
+```{r coefficients, results='asis'}
+terms <- c("(Intercept)", "back_to_back", "age_centered", "home", "positionF", "positionC",
+            "back_to_back:age_centered")
+term_labels <- c("Intercept", "Back-to-back", "Age minus 28", "Home", "Forward vs guard",
+                  "Center vs guard", "B2B x age")
+coef_display <- function(model) {
+  x <- co[co$model == model, ]
+  x <- x[match(terms, x$term), ]
+  data.frame(Estimate = ifelse(is.na(x$estimate), "--", pp(x$estimate, 3)),
+               CI = ifelse(is.na(x$estimate), "--", ci(x$lower, x$upper, 3)),
+               p = ifelse(is.na(x$p), "--", pval(x$p)))
+}
+out <- cbind(data.frame(Term = term_labels), coef_display("baseline"), coef_display("interaction"))
+names(out) <- c("Term", "M1 est.", "M1 95% CI", "M1 p", "M2 est.", "M2 95% CI", "M2 p")
+tab(out, "OLS results with player- and game-clustered uncertainty", size = "scriptsize")
+```
+
+Table 4 reports coefficients and confidence intervals on the TS percentage-point scale. Age coefficients are points per year, and the intercepts are fitted TS percentages. In M2, the back-to-back coefficient refers to age 28 and the age coefficient refers to games that are not back-to-backs.
+
+After accounting for age, home status, and position, M1 estimates that TS is `r pp(abs(b$estimate))` percentage points lower on back-to-backs (95% CI `r ci(b$lower, b$upper)`; $p=`r pval(b$p)`$). This agrees with our first hypothesis, although the confidence interval only narrowly excludes zero. M2 estimates a difference of `r pp(ib$estimate)` points at age 28 (95% CI `r ci(ib$lower, ib$upper)`; $p=`r pval(ib$p)`$). The estimates are similar, but M2's interval includes zero and refers specifically to a 28-year-old.
+
+The age interaction did not support our second hypothesis. Its coefficient is `r pp(it$estimate, 3)` points per year (95% CI `r ci(it$lower, it$upper, 3)`; $p=`r pval(it$p)`$), so the estimated back-to-back difference becomes slightly less negative with age. The interval is wide enough to include changes in either direction. We cannot conclude that older players experience a larger drop in TS, or that the association is the same at every age.
+
+Both models explain only about `r fmt(100*a$tables$model_fit$r_squared[1], 2)`% of the variation in TS. Including season changes M1's back-to-back estimate from `r pp(b$estimate, 3)` to `r pp(sb$estimate, 3)` points and does not change our conclusion about the interaction. Low-attempt games are much noisier: the residual SD is `r pp(a$tables$residual_spread$residual_sd[1], 1)` points with at most one shooting opportunity, compared with `r pp(a$tables$residual_spread$residual_sd[4], 1)` above ten. The residuals also vary with age, so a nonlinear age term is worth checking in the next stage.
+
+An important limitation is that we only observe players who enter the game. If older players are more likely to rest on back-to-backs, their observed appearances may not be comparable to those of younger players. The models also leave out factors such as player ability, injuries, travel, and opponent strength. Clustered standard errors do not remove these differences or fully account for team conditions that persist across games. We therefore interpret the small negative baseline estimate as an association, rather than evidence that back-to-backs cause lower shooting efficiency.

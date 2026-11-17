@@ -9,3 +9,12 @@ Data files in `data/csv/`:
 - `model_data.csv`: Training-ready data with complete model variables (50,491 observations).
 
 `EDA_milestone3/` with a data-preparation script and an executed EDA notebook.
+
+## Milestone 3 report
+
+The standalone report is in `output/pdf/milestone3_report.pdf`. Its R Markdown source,
+analysis code, generated results, and reproduction instructions are in `milestone3/`.
+It includes the required EDA, fitted additive and age-interaction models, player/game-
+clustered confidence intervals, a season sensitivity analysis, and diagnostics.
+
+From the project root, render with `Rscript milestone3/render_report.R`.

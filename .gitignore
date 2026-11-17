@@ -4,3 +4,4 @@ __pycache__/
 
 # Generated EDA outputs
 /EDA_milestone3/outputs/
+*.DS_Store
