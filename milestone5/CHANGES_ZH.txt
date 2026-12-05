@@ -37,3 +37,9 @@ WLS 的理由是低出手量 TS 的残差方差很大，同时明确加权会改
 - 所有原 data、milestone3、EDA_milestone3 文件均未修改。
 
 在线状态见 ONLINE_STATUS.txt；提供单独 Overleaf 源码 ZIP 和完整可复现交付 ZIP。
+
+本轮整理
+- 删除 Research Article、作者页眉和首页重复作者脚注，所有作者只在首页名单出现，保留普通页码。
+- 根目录 README 重写为对外可读的项目说明，并完整说明 M3 已有内容与 M5 新增内容。
+- 将队友交接改为轻松一点的中文 1–5 点（HANDOFF_ZH.txt）。
+- 课程说明要求 Gradescope 提交 PDF 和源 R，并未明确要求交 repo 链接；README 是否被看到取决于是否附带上传或提供 repo。

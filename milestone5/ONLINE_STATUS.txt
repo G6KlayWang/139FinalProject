@@ -1,6 +1,9 @@
 Verified online delivery — December 5, 2026
 
-Review branch:
+Main repository (final analysis and revised documentation):
+https://github.com/G6KlayWang/139FinalProject
+
+Preserved review branch:
 https://github.com/G6KlayWang/139FinalProject/tree/review/milestone5-final-paper
 
 Editable Overleaf project:
@@ -24,3 +27,9 @@ Remaining human wrap-up:
 Scope limitation: the original large archived-source downloads and manual NBA
 scorer-report reconciliation were not repeated; the supplied prepared data pass
 manifest checksum checks and the collection/analysis validations.
+
+Presentation/documentation revision: author running heads, Research Article label,
+and repeated affiliation footer removed. All five names remain on the first page;
+only page numbers remain elsewhere. Root README now documents the complete
+project, M3-to-M5 additions and exact supplied submission requirements. Team
+handoff is in Chinese (HANDOFF_ZH.txt). The final review branch is merged into main.

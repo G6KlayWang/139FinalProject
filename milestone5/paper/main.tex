@@ -19,17 +19,24 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \graphicspath{{figures/}{../outputs/figures/}}
+% Course submission: neutral page numbering without author running heads.
+\makeatletter
+\def\ps@plain{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\hfil\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\let\ps@headings\ps@plain
+\makeatother
+\pagestyle{plain}
+\renewcommand{\footnoterule}{}
 \begin{document}
-\articletype{Research Article}
 \title{Back-to-Back Scheduling, Age, and NBA Shooting Efficiency}
-\runningtitle{Scheduling, age, and shooting efficiency}
-\author[1]{Cecilia Zheng}
-\author[1]{Charles Wang}
-\author[1]{Wyett Zeng}
-\author[1]{Tom Shan}
-\author[1]{Chris Chen}
-\runningauthor{Zheng et al.}
-\affil[1]{Harvard University}
+\author{Cecilia Zheng}
+\author{Charles Wang}
+\author{Wyett Zeng}
+\author{Tom Shan}
+\author{Chris Chen}
 \abstract{Consecutive-day games may constrain recovery, but the association between scheduling and individual shooting efficiency need not be uniform across ages. We examine 50,491 player appearances from 684 players in 2,460 NBA regular-season games during 2024--25 and 2025--26. True shooting percentage is regressed on team back-to-back status, age, home status, position, and season, with uncertainty clustered by player and game. The additive model estimates a back-to-back difference of $-0.637$ percentage points (95\% confidence interval $[-1.260,-0.014]$). Allowing a linear age interaction yields a difference of $-0.588$ points at age 28, with an interaction of $0.031$ points per year ($p=0.675$). A quadratic extension improves the age mean structure, but its joint test of age-dependent scheduling differences is inconclusive ($p=0.118$). Residual variability is substantially greater at low shooting volumes. Weighting by shooting opportunities and restricting to higher-volume appearances attenuate the estimated difference. These results suggest a small negative association under several reasonable specifications, with substantial uncertainty and no convincing evidence of a progressively larger penalty with age. The findings concern observed shooting appearances and do not establish a causal effect of fatigue or the benefits of resting players.}
 \keywords{Recovery, repeated observations, interaction, weighted least squares, observational analysis}
 \maketitle

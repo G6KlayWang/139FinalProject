@@ -21,3 +21,13 @@ Verification completed December 5, 2026
 Scope: original large source archive not redownloaded. Data provenance and manual
 scorer-report reconciliation are inherited from the supplied audited collector
 manifest, not independently repeated from live NBA services in this task.
+
+Final presentation and documentation review
+- Rebuilt and rendered all 11 pages after removing article branding and running
+  author names. All five authors appear once on the first page; plain page numbers.
+- Paper body, models, R sources, data and numeric results unchanged in this pass.
+- Root README expanded with full project navigation, M3-to-M5 changes, reproduction,
+  limitations and supplied Gradescope requirements. Local links checked.
+- Team handoff replaced by a concise Chinese version.
+- Updated sources synchronized to the same Overleaf project; main integration
+  verified after publishing.

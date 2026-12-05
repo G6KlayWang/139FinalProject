@@ -2,7 +2,7 @@
 
 `paper/main.pdf` is the complete teammate-review manuscript. `paper/main.tex`,
 `paper/references.bib`, the official journal style, and generated table/figure
-inputs are its editable sources. `HANDOFF_EN.txt` and `CHANGES_ZH.txt` explain
+inputs are its editable sources. `HANDOFF_ZH.txt` and `CHANGES_ZH.txt` explain
 review priorities separately from the scientific paper.
 
 ## Reproduce the analysis
@@ -39,8 +39,9 @@ The provided PDF is already compiled.
 The manuscript adapts the official Journal of Quantitative Analysis in Sports /
 De Gruyter LaTeX template. `template/` retains its original style and example,
 with provenance in `audit/requirements_and_methods.txt`. It uses the template's
-single-column journal layout and author-year citations; authors are visible for
-course submission, figures are included inline for readability. This is a course
+single-column layout and author-year citations. Author running heads and the
+Research Article label are removed; all group names remain on the first page,
+with page numbers only on subsequent pages. Figures are included inline. This is a course
 paper, with no invented DOI, acceptance dates, or journal publication claim.
 
 ## Analysis conventions
@@ -66,4 +67,7 @@ Submit `paper/main.pdf` and the R sources on Gradescope as required by the
 course. Include `milestone5/analysis.R`, `milestone3/analysis.R`, both prepared
 input CSVs, and this README for an executable bundle. The repository/archive
 also includes all generated tables, diagnostics, checksums, and session info.
-The user/team performs the final Gradescope submission and contribution form.
+The supplied guidelines require PDF and source R code, not explicitly a repository
+link. A README is visible to a grader only if included in the uploaded archive or
+if the repository is supplied and opened. The team checks the actual Gradescope
+upload fields and completes the submission and contribution form.
