@@ -1,0 +1,4 @@
+"comparison","model","terms","F","df1","df2","p"
+"Linear age modification","M2","back_to_back:age_centered",0.175738907125444,1,683,0.675192833959343
+"Two added quadratic terms","M3","I(age_centered^2);back_to_back:I(age_centered^2)",13.0712559734769,2,683,2.68641279190329e-06
+"All age modification in M3","M3","back_to_back:age_centered;back_to_back:I(age_centered^2)",2.14562997516669,2,683,0.117782258606483

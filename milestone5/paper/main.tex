@@ -1,0 +1,192 @@
+% Adapted from the official JQAS/De Gruyter author template. No publication metadata is implied.
+\documentclass[USenglish]{article}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[utf8]{inputenc}
+\else
+\RequirePackage[no-math]{fontspec}[2017/03/31]
+\fi
+\usepackage[big,online]{dgruyter}
+\ifPDFTeX
+\usepackage{lmodern}
+\else
+\setmathfont[version=ss]{latinmodern-math.otf}
+\setmathfont[version=ssbold]{latinmodern-math.otf}
+\setmathfont{latinmodern-math.otf}
+\fi
+\usepackage{microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{figures/}{../outputs/figures/}}
+\begin{document}
+\articletype{Research Article}
+\title{Back-to-Back Scheduling, Age, and NBA Shooting Efficiency}
+\runningtitle{Scheduling, age, and shooting efficiency}
+\author[1]{Cecilia Zheng}
+\author[1]{Charles Wang}
+\author[1]{Wyett Zeng}
+\author[1]{Tom Shan}
+\author[1]{Chris Chen}
+\runningauthor{Zheng et al.}
+\affil[1]{Harvard University}
+\abstract{Consecutive-day games may constrain recovery, but the association between scheduling and individual shooting efficiency need not be uniform across ages. We examine 50,491 player appearances from 684 players in 2,460 NBA regular-season games during 2024--25 and 2025--26. True shooting percentage is regressed on team back-to-back status, age, home status, position, and season, with uncertainty clustered by player and game. The additive model estimates a back-to-back difference of $-0.637$ percentage points (95\% confidence interval $[-1.260,-0.014]$). Allowing a linear age interaction yields a difference of $-0.588$ points at age 28, with an interaction of $0.031$ points per year ($p=0.675$). A quadratic extension improves the age mean structure, but its joint test of age-dependent scheduling differences is inconclusive ($p=0.118$). Residual variability is substantially greater at low shooting volumes. Weighting by shooting opportunities and restricting to higher-volume appearances attenuate the estimated difference. These results suggest a small negative association under several reasonable specifications, with substantial uncertainty and no convincing evidence of a progressively larger penalty with age. The findings concern observed shooting appearances and do not establish a causal effect of fatigue or the benefits of resting players.}
+\keywords{Recovery, repeated observations, interaction, weighted least squares, observational analysis}
+\maketitle
+
+\section{Introduction and Motivation}
+An NBA team's schedule can require competition on consecutive calendar days. Limited recovery may reduce performance, while travel, opponent strength, and decisions about player participation can also contribute to observed differences. The relevant question is therefore both substantive and statistical: is shooting efficiency lower on the second day of a team back-to-back, and does that association become more negative with player age?
+
+Prior work provides a basis for expecting a scheduling association. \citet{steenland1997} analyzed 8,495 NBA games from 1987--88 through 1994--95 and found that additional time between games was associated with improved team scoring. Their team-level outcome does not directly identify an individual shooting-efficiency difference. \citet{yang2021} examined schedule congestion in the 2016--17 regular season, connecting rest configurations with team performance and identifying shooting efficiency as a discriminator between winning and losing. Their results also underline the relevance of opponent and game context.
+
+Age-specific rest effects have already been investigated. \citet{nakamura2024} developed a game-level framework for age-conditioned treatment-effect curves and applied it to NBA rest and performance. That preprint motivates asking whether a single scheduling coefficient conceals age variation. Our contribution is a transparent analysis of true shooting percentage in two later seasons, with explicit attention to denominator variability and repeated observations. We estimate adjusted associations using low-order regression models; the design does not support the causal interpretation pursued under additional assumptions in treatment-effect research.
+
+We hypothesize a negative back-to-back association and a more negative association at older ages. We evaluate two-sided null hypotheses of zero scheduling association and zero age interaction, reporting effect sizes and uncertainty rather than treating statistical significance as the sole conclusion.
+
+\section{Data and Exploratory Analysis}
+\subsection{Sources, construction, and study population}
+We combine public NBA game-log snapshots archived by \citet{gamelogs} with biographies, schedules, and detailed box scores from \citet{moore}, version 549. These are archived NBA-derived records, rather than a live NBA API extraction. Fixed source versions, download dates, checksums, and reconciliation details are recorded in the accompanying data manifest. The analysis covers the 2024--25 and 2025--26 regular seasons, from October 22, 2024 through April 13, 2025 and October 21, 2025 through April 12, 2026, respectively. Each season contains 1,230 games and 30 teams with 82 games each. Playoffs, play-in games, and the NBA Cup championship are excluded; Cup games that count toward regular-season standings remain included.
+
+One observation is a recorded player appearance in a game. The merged dataset has 52,950 appearances from 687 players. Removing 2,459 appearances with no field-goal or free-throw attempts leaves 50,491 observations from 684 players; no additional observations are lost to missing model predictors. Nonparticipants are not coded as zero-efficiency appearances. The target population is consequently players who appeared and attempted a shot or free throw, rather than all rostered players who could have played.
+
+The source archives required reconciliation. The game-log export omitted some very short appearances, which were supplemented from detailed positive-minute box scores. Actual played dates took priority over original schedule-release dates, and four games missing from one archive were matched using unambiguous schedule and game-log information. Conflicting shooting totals were resolved against official scorer reports, as documented in the quality report. These choices preserve the team calendar before filtering individual appearances and avoid constructing rest from incomplete player histories.
+
+\subsection{Variables and descriptive summaries}
+For player $i$ in game $g$, true shooting percentage is stored as a proportion,
+\begin{equation}
+Y_{ig}=\frac{\mathrm{PTS}_{ig}}{2(\mathrm{FGA}_{ig}+0.44\mathrm{FTA}_{ig})}.
+\end{equation}
+PTS denotes points, FGA field-goal attempts, and FTA free-throw attempts. The denominator uses an approximate free-throw opportunity adjustment. We denote $Q=\mathrm{FGA}+0.44\mathrm{FTA}$ as shooting opportunities. Multiplying $Y$ by 100 gives TS in percent; multiplying a regression coefficient by 100 gives a difference in percentage points (pp). TS can exceed 100\% in an individual appearance: one made three-pointer on one attempt gives 150\%. The 1,835 such observations are retained.
+
+Back-to-back status $B$ equals one when a team's preceding regular-season game occurred the previous calendar day. It measures team scheduling, even if the player missed that preceding game. Season openers are classified as $B=0$; their rest intervals are undefined. Age is measured on the game date and centered at 28 years, $A=\mathrm{age}-28$. Home status $H$ uses the designated home team, including neutral venues. Position is grouped into guard, forward, or center; hybrid biography flags are assigned with guard, then forward, then center precedence. Season is a categorical adjustment.
+
+\begin{table}[htbp]\centering
+\caption{Descriptive statistics before filtering (52,950 appearances). TS is on the proportion scale; rest days exclude the undefined opener intervals.}\label{tab:desc}
+\input{tables/descriptive.tex}
+\end{table}
+
+The eligible sample includes 9,124 back-to-back appearances (18.1\%), 25,298 home appearances, 26,102 guards, 19,258 forwards, and 5,131 centers. The seasons contribute 24,989 and 25,502 appearances. There are 685 undefined rest intervals before filtering and 640 among eligible appearances, all from season openers. This does not create missing back-to-back indicators.
+
+Mean TS is 56.276\% in other games and 55.569\% on back-to-backs, an unadjusted difference of $-0.707$ pp. Figure~\ref{fig:eda} shows broad outcome variability relative to this difference. Older age groups have higher observed mean TS, but these are comparisons of the players who appear at each age, rather than within-player aging trajectories. Every age group has a lower unadjusted back-to-back mean; the size of the gap does not increase monotonically with age.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{eda.pdf}
+\caption{Exploratory distributions and mean TS by age group and scheduling status, using all 50,491 eligible appearances. Means are unadjusted; each appearance has equal weight.}\label{fig:eda}
+\end{figure}
+
+\subsection{Correlation analysis}
+Pearson correlations are small between TS and back-to-back status ($r=-0.010$), age ($r=0.037$), and home status ($r=0.016$). Binary-variable correlations here summarize mean differences, not causal effects. TS is more correlated with minutes ($r=0.140$) and shooting opportunities ($r=0.097$). Minutes and opportunities are strongly related ($r=0.770$). Spearman correlations give similar qualitative findings: TS versus back-to-back is $-0.010$, TS versus age is $0.050$, and minutes versus opportunities is $0.815$. These are descriptive summaries without tests that assume independent appearances.
+
+Figure~\ref{fig:cor} displays the Pearson matrix. Playing time and shot volume are not included as primary controls because they are contemporaneous role and participation measures, potentially affected by game conditions and scheduling. We instead examine opportunity weighting and a volume restriction as sensitivity analyses. Pairwise correlations alone cannot rule out multicollinearity, so we also calculate variance inflation factors for the encoded M2 design; the maximum is 1.365.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.85\linewidth]{correlation.pdf}
+\caption{Pearson correlations in the eligible appearance sample. TS is a proportion, age is in years, shot volume is $Q$, and minutes measures playing time. Home and back-to-back are binary indicators.}\label{fig:cor}
+\end{figure}
+
+\section{Methods}
+\subsection{Mean models and hypotheses}
+Let $F_i$ and $C_i$ denote position indicators relative to guards, and $S_g$ denote the 2025--26 season indicator. We retain the proposal's additive and interaction models, adding season in both because the realized dataset spans two seasons:
+\begin{align}
+\mathrm{M1}:\quad E(Y_{ig}\mid X)&=\beta_0+\beta_B B_{ig}+\beta_A A_{ig}+\beta_H H_{ig}
+ +\beta_F F_i+\beta_C C_i+\beta_S S_g,\\
+\mathrm{M2}:\quad E(Y_{ig}\mid X)&=\gamma_0+\gamma_B B_{ig}+\gamma_A A_{ig}+\gamma_H H_{ig}
+ +\gamma_F F_i+\gamma_C C_i+\gamma_S S_g+\delta B_{ig}A_{ig}.
+\end{align}
+M1 estimates a common adjusted back-to-back difference, testing $H_0:\beta_B=0$. M2 tests $H_0:\delta=0$ and estimates the difference at age $a$ as $100\{\gamma_B+\delta(a-28)\}$ pp. The directional expectation is $\delta<0$, but tests are two-sided at $\alpha=0.05$. Centering alters coefficient interpretation without changing fitted values.
+
+To check whether a linear age term misses curvature, the exploratory M3 adds $\eta A^2+\kappa BA^2$ to M2, respecting the hierarchy of main effects and interactions. We compare M3 with M2 through a joint test of $\eta=\kappa=0$, and separately assess age-dependent scheduling associations through $\delta=\kappa=0$. This distinction prevents an improvement in the overall age curve from being mistaken for evidence of age modification of back-to-back differences. We report $R^2$, adjusted $R^2$, and in-sample RMSE descriptively; model selection is not based on maximizing prediction accuracy.
+
+\subsection{Dependence-aware inference}
+Players contribute repeated observations, and participants in the same game share conditions. Coefficients are estimated by ordinary least squares, with player/game two-way clustered covariance matrices following the multiway framework of \citet{cameron2011}. Specifically, \texttt{sandwich::vcovCL} uses HC1, cluster-count adjustments, and subtraction of the player--game intersection covariance (\texttt{multi0=FALSE}); no positive-semidefinite repair is applied. All fitted covariance matrices pass an eigenvalue check.
+
+Tests and 95\% intervals use $\min(G_{\mathrm{player}},G_{\mathrm{game}})-1$ degrees of freedom (683 in the complete sample), an approximate finite-cluster convention. Joint restrictions use a covariance-based Wald $F$ statistic. Age-specific intervals use the full covariance of the relevant coefficients, and the plotted intervals are pointwise, not simultaneous bands. These are large-cluster approximations, not exact normal-error inference. We do not use the independent-error ANOVA $F$ test. Clustering allows dependence within players or games but does not account for every possible team-level correlation across distinct games and players.
+
+\subsection{Diagnostics and sensitivity analyses}
+We inspect residuals against fitted values and age, a normal Q--Q plot, residual spread across shooting-volume groups, leverage, and Cook's distance. A supplementary regression of squared M2 residuals on log opportunity volume and the M1 covariates uses clustered uncertainty to describe heteroscedasticity. We also pair successive residuals within player and season, ordered by date; the resulting correlation is descriptive and does not prove independence when small.
+
+Opportunity-weighted least squares fits M2 with weights $Q$, motivated by the higher variability of ratios with small denominators. This weighting is a working approximation, since shot outcomes are not identical independent trials and TS combines different scoring events. Clustered covariance estimates remain in use. Weighting changes the target to an opportunity-weighted linear projection and may alter coefficients when the mean model is incomplete; it is not simply a more precise estimate of the same appearance-weighted quantity.
+
+Additional M2 fits restrict to $Q\geq5$, exclude season openers, exclude hybrid position records, or adjust for team and opponent categorical indicators. These checks address low-volume observations, undefined opener rest, position conventions, and stable team context, respectively. None resolves participation selection or time-varying confounding. Finally, we examine a deliberately aggressive stress test removing all observations with Cook's distance above $4/n$ from M2. This outcome-dependent deletion is not an acceptable primary cleaning rule; its intervals are conditional descriptions after selection, rather than valid population inference. The original data are preserved.
+
+\section{Results}
+\subsection{Scheduling association and linear age modification}
+Table~\ref{tab:coef} reports key coefficients. M1 estimates a $-0.637$ pp back-to-back difference (95\% CI $[-1.260,-0.014]$, $p=0.045$). This is small relative to the 26.6 pp residual standard deviation. In M2, the age-28 difference is $-0.588$ pp (95\% CI $[-1.248,0.073]$, $p=0.081$). These coefficients answer different questions: the first constrains a common difference, while the second evaluates a difference at age 28.
+
+The M2 interaction is $0.031$ pp per year (95\% CI $[-0.113,0.174]$, $p=0.675$). Its sign is opposite to the expected increasingly negative association, and its uncertainty spans either direction. We therefore do not find evidence for the proposed linear age gradient. This does not establish that age modification is absent, particularly at ages with sparse observations.
+\begin{table}[htbp]\centering\small
+\caption{Selected regression coefficients. All estimates and confidence intervals are multiplied by 100; age terms have additional units of years or years squared. Back-to-back coefficients in M2, M3, and WLS refer to age 28.}\label{tab:coef}
+\input{tables/coefficients.tex}
+\end{table}
+
+M2 also estimates a home association of 0.845 pp and forward and center differences of 2.283 and 5.846 pp relative to guards. These adjustments describe associations with role and context; they should not be interpreted as effects of changing a player's position. Removing season adjustment reproduces the earlier additive back-to-back estimate of $-0.640$ pp and interaction $p=0.685$, so season adjustment does not explain the principal finding.
+
+The age-specific contrasts in Table~\ref{tab:contrasts} and Figure~\ref{fig:contrast} all have intervals covering zero. Older ages have relatively few observations, reflected in wider uncertainty. Their point estimates should not be interpreted as separate discoveries after repeated testing.
+\begin{table}[htbp]\centering
+\caption{Adjusted back-to-back differences from M2, with pointwise 95\% intervals.}\label{tab:contrasts}
+\input{tables/contrasts.tex}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{age_contrast.pdf}
+\caption{M2 back-to-back difference as a function of age. Shading is a pointwise 95\% interval clustered by player and game; rug marks show back-to-back age support.}\label{fig:contrast}
+\end{figure}
+
+\subsection{Quadratic extension and model comparison}
+The two added quadratic terms jointly improve M2's mean specification (Wald $F_{2,683}=13.071$, $p<0.001$). M3 raises $R^2$ from 0.00644 to 0.00809, a modest improvement in explained appearance-level variation (Table~\ref{tab:fit}). The quadratic age main effect is negative, allowing a curved age pattern. The squared-age interaction has a nominal $p=0.041$, but the joint test of both age interactions is inconclusive ($F_{2,683}=2.146$, $p=0.118$). An isolated exploratory coefficient should not override that joint assessment or be taken as evidence of a monotonically increasing age penalty.
+
+M3's age-28 back-to-back contrast is $-0.040$ pp (95\% CI $[-0.837,0.756]$). Thus the local association depends on the age functional form. We retain the proposal-based M1 and M2 as reference analyses and use M3 to qualify their linearity assumption. The evidence supports checking curvature, but does not justify claims that a more complicated model establishes age-dependent fatigue.
+\begin{table}[htbp]\centering
+\caption{In-sample fit for the three unweighted models on the same observations. RMSE uses the proportion-scale residual multiplied by 100.}\label{tab:fit}
+\input{tables/fit.tex}
+\end{table}
+
+\subsection{Assumption assessment}
+\textbf{Existence.} With nonnegative valid scoring counts and a positive opportunity denominator, appearance-level TS is bounded between 0 and 1.5, so the outcome has finite moments. This addresses existence but does not establish the other regression assumptions.
+
+\textbf{Mean structure and linearity.} Binned residual means and age patterns in Figure~\ref{fig:diag} indicate that the simple linear specification is approximate. M3 provides evidence of remaining age curvature. Mean residuals also vary with opportunity volume, from $-9.34$ pp in the lowest-volume band to 2.68 pp above ten opportunities. Thus volume weighting can change estimates through mean misspecification as well as variance differences. Residual plots do not establish the conditional zero-mean assumption or remove unmeasured confounding.
+
+\textbf{Constant variance.} M2 residual standard deviations are 57.58, 33.41, 22.15, and 15.04 pp across $Q\leq1$, $1<Q\leq5$, $5<Q\leq10$, and $Q>10$. The auxiliary squared-residual regression has a negative log-volume coefficient ($-0.0853$, clustered SE 0.00176, $p<0.001$). Equal variance is therefore implausible. Clustered robust uncertainty and WLS sensitivity address different consequences of this finding.
+
+\textbf{Normality.} The Q--Q plot deviates in the tails. Residual skewness is 0.087 and kurtosis is 3.950 (a normal distribution has kurtosis 3). The discrete scoring process, denominator variation, and legitimate extreme TS values make exact normal errors implausible. We rely on approximate cluster-based inference, not on a normality test declaring a large sample acceptable.
+
+\textbf{Independence.} Repeated players and shared games violate the independent-observation model by design. Successive within-player-season residuals have correlation 0.029 across 49,343 pairs (Figure~\ref{fig:influence}). This small pooled lag correlation does not establish independence, since dependence can occur at other lags or within games. Two-way clustering remains necessary, subject to its stated limitations.
+
+\textbf{Influence and collinearity.} Maximum leverage is 0.00154 and maximum Cook's distance is 0.00191. The conventional $4/n$ threshold flags 2,679 observations, approximately 5.3\% of the sample, despite no Cook's distance near one. These are investigation flags rather than evidence of erroneous records. Maximum M2 VIF is 1.365, suggesting that collinearity is not the main limitation of this specification.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{diagnostics.pdf}
+\caption{Diagnostics for the season-adjusted M2 model: residuals against fitted TS with binned means, normal Q--Q plot, residuals against opportunities, and mean residuals by age group. All eligible observations contribute.}\label{fig:diag}
+\end{figure}
+
+\subsection{Sensitivity and limits of stability}
+Table~\ref{tab:sens} summarizes differences evaluated at age 28 (or the common difference for M1). Opportunity weighting attenuates M2's contrast to $-0.350$ pp (95\% CI $[-0.847,0.147]$). Restricting to $Q\geq5$ gives $-0.459$ pp (95\% CI $[-1.045,0.127]$). Excluding season openers or hybrid positions, and including team/opponent indicators, yield estimates close to M2's negative contrast; all corresponding intervals include zero.
+
+The Cook-threshold deletion stress test instead produces a positive 1.832 pp contrast. Removing thousands of valid observations selected by fitted residuals changes the outcome distribution and can induce bias; this is not evidence that the positive estimate is preferable. It does demonstrate that an unqualified claim of robustness to aggressive outcome-based trimming would be false. Together with the quadratic result, it limits the strength of the scheduling conclusion. The supported statement is a small negative association in the additive model and several sensitivity specifications, with uncertainty and meaningful specification dependence.
+\begin{table}[htbp]\centering\small
+\caption{Sensitivity analyses. All rows except M1 permit age modification. ``Influence'' removes Cook-flagged observations and is an outcome-selected stress test; its interval is not selection-adjusted.}\label{tab:sens}
+\input{tables/sensitivity.tex}
+\end{table}
+
+\section{Conclusion and Discussions}
+Among observed shooting appearances in two NBA regular seasons, the additive model associates back-to-back scheduling with roughly 0.6 pp lower TS. The estimate is close to the conventional significance threshold, and age-specific, volume-weighted, and nonlinear analyses show appreciable uncertainty. We do not find convincing evidence for the original hypothesis that the penalty becomes progressively larger with age.
+
+The negative additive estimate is directionally compatible with prior team-level rest research, but the outcomes and units differ, so its magnitude is not directly comparable to team scoring or winning probabilities. The age-specific literature provides a reason to examine heterogeneity, not a guarantee of detecting it in TS. Our quadratic extension illustrates why general age curvature and age modification of a scheduling association should be tested separately.
+
+Several limitations constrain interpretation. Team back-to-back status is an imperfect proxy for individual fatigue: a player may have skipped the preceding game, and actual minutes, sleep, travel, and recovery are not measured prospectively. Older players who participate on back-to-backs may be selectively healthier or have different roles. Excluding nonparticipants and undefined-TS appearances conditions on participation and shooting opportunities; the analysis cannot estimate how resting a player would change his performance or availability. The two-season sample also mixes between-player age differences with within-player changes, so the positive linear age coefficient is not evidence that individual shooting necessarily improves with aging.
+
+Additional concerns include omitted time-varying opponent strength, injuries, travel direction, shot quality, and lineup context. Stable team/opponent indicators cannot capture all of these. Snapshot position assignments and archive reconciliation introduce measurement uncertainty. Clustered standard errors address some dependence and heteroscedasticity, but do not correct a misspecified conditional mean or dependence shared only by a team across games. Low $R^2$ emphasizes that schedule, age, position, season, and home status explain little of the large game-to-game variability.
+
+Future work could link availability and injury records, individual prior-game workloads, travel and shot-location information, and more seasons. A within-player design with a clearly defined exposure and stronger adjustment for participation would improve interpretation, while broader dependence checks could assess team-level uncertainty. For the present data, careful qualification of a small association is more defensible than a causal fatigue claim or a recommendation to rest players of a particular age.
+
+\subsection*{Data and code availability}
+The archived source URLs, checksums, collection script, prepared CSVs, and executable R analysis are available in \url{https://github.com/G6KlayWang/139FinalProject}. The analysis uses local prepared data and requires no live data download. Generated tables, diagnostic metrics, and R session information accompany the source. Original data files are not modified by the analysis.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage
+\appendix
+\section{Influence and residual dependence}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{influence.pdf}
+\caption{M2 leverage and Cook's distance (left), with the $4/n$ investigation threshold, and successive residual pairs within player and season (right). Pairing resets at season and player boundaries and uses eligible appearances, which need not be consecutive team games.}\label{fig:influence}
+\end{figure}
+\end{document}

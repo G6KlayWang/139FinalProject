@@ -1,0 +1,12 @@
+"metric","value"
+"lag1_within_player_season",0.0292327868976533
+"lag_pairs",49343
+"max_cook",0.00191348180802752
+"max_leverage",0.00154477908398234
+"cook_gt_4_n",2679
+"ts_above_one",1835
+"max_vif",1.364521928515
+"min_fitted",0.516768912484973
+"max_fitted",0.638572918330007
+"residual_skewness",0.0874783333646156
+"residual_kurtosis",3.94977669399068

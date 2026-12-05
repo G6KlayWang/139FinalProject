@@ -1,0 +1,26 @@
+Verified online delivery — December 5, 2026
+
+Review branch:
+https://github.com/G6KlayWang/139FinalProject/tree/review/milestone5-final-paper
+
+Editable Overleaf project:
+https://www.overleaf.com/project/6b1481a152a097481dc0219a
+The supplied URL was an empty STAT139 tag, so a new project was imported into the
+user's authenticated account. Main source, references, official journal style,
+tables and figures are present. Overleaf compiled all 11 pages successfully with
+zero errors. Four warnings concern font-size substitutions, plus one underfull
+reference line; these do not block compilation. The local Tectonic PDF uses
+explicit Unicode math font configuration and has been visually checked.
+
+No access blocker remains for the requested repository branch or Overleaf update.
+Existing account/project sharing permissions were not expanded; teammates need
+normal access from the project owner if they do not already have it.
+
+Remaining human wrap-up:
+- teammate scientific/editorial review, author/order confirmation;
+- group contribution form and final Gradescope submission;
+- consider whether to explain the inherited multiway clustering extension to TF.
+
+Scope limitation: the original large archived-source downloads and manual NBA
+scorer-report reconciliation were not repeated; the supplied prepared data pass
+manifest checksum checks and the collection/analysis validations.

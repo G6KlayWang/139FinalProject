@@ -18,3 +18,9 @@ It includes the required EDA, fitted additive and age-interaction models, player
 clustered confidence intervals, a season sensitivity analysis, and diagnostics.
 
 From the project root, render with `Rscript milestone3/render_report.R`.
+
+## Final paper (Milestone 5)
+
+See [milestone5/README.md](milestone5/README.md) for the complete journal-style
+paper, reproducible R analysis, diagnostics, literature verification and teammate
+handoff. The original data and Milestone 3 work are retained.

@@ -1,0 +1,23 @@
+Verification completed December 5, 2026
+
+1. Existing checkout clean at 6ea73f5; fetched origin/main matches.
+2. Every file in attached repository ZIP matches corresponding checkout file.
+3. SHA-256 checks pass for players.csv, team_games.csv, player_games.csv,
+   analysis.csv against original collection_manifest.json.
+4. Existing R validation checks all prepared model columns against eligible raw
+   rows, unique player/game keys, TS formula, date-based age and team B2B exposure.
+5. Nine fits executed; all reported clustered covariance matrices PSD.
+6. Absolute-path execution from /private/tmp completed. All 23 generated CSVs
+   match the initial run byte-for-byte.
+7. Existing collector unit tests: 7/7 pass. Executed in temporary Python environment
+   with pandas and requests. Initial dependency errors resolved; no data redownload.
+8. Official template compiled with Tectonic. Unicode math font versions explicitly
+   set to avoid missing glyphs. No missing-character or unresolved-citation warnings
+   in the final build. Minor template box warnings checked visually; no clipping.
+9. All 11 pages rendered and visually inspected, including full-size first page
+   and diagnostics. Figures and tables legible; equations and minus signs present.
+10. Original data/, milestone3/ and EDA_milestone3/ have no changes relative to main.
+
+Scope: original large source archive not redownloaded. Data provenance and manual
+scorer-report reconciliation are inherited from the supplied audited collector
+manifest, not independently repeated from live NBA services in this task.
